@@ -1,0 +1,10 @@
+# .htaccess
+RewriteEngine On
+
+# Redirect semua request ke index.php jika file tidak ditemukan
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php/$1 [L]
+
+# Redirect ke login jika akses root
+DirectoryIndex index.php
